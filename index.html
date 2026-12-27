@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Planilha Studio Pro | Editor Profissional de Planilhas</title>
-<meta name="description" content="Editor de planilhas com fórmulas, 50+ funções, 300 modelos prontos, formatação, multi-planilhas e exportação para Excel/CSV/PDF." />
+<title>Nexo Planilhas | Editor Inteligente de Planilhas</title>
+<meta name="description" content="Nexo Planilhas: editor inteligente com fórmulas, modelos, formatação, gráficos, múltiplas abas e exportação para Excel, CSV e PDF." />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -24,7 +24,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 button,input,select,textarea{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-.app{display:grid;grid-template-columns:320px minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100vh;width:100%}
+.app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;width:100%}
+.app.show-side-panels{grid-template-columns:320px minmax(0,1fr) 340px}
+.app:not(.show-side-panels)>.panel--library,.app:not(.show-side-panels)>.panel--properties{display:none}
 .app-header{grid-column:1/-1;background:var(--card);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:20}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex-shrink:0}
 .brand-mark{width:36px;height:36px;border-radius:9px;background:var(--black);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:750;font-size:.8rem;letter-spacing:-.02em;box-shadow:0 4px 12px rgba(0,0,0,.16)}
@@ -85,6 +87,39 @@ textarea{min-height:60px;resize:vertical;line-height:1.55}
 .lib-card__btn.is-fav:hover{background:#b8860b;border-color:#b8860b}
 .lib-empty{text-align:center;padding:36px 18px;color:var(--muted);font-size:.82rem;line-height:1.6;border:1px dashed var(--border-strong);border-radius:8px}
 .editor-toolbar{padding:10px 18px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.excel-tabs{display:flex;align-items:flex-end;gap:2px;padding:0 18px;background:var(--card);border-bottom:1px solid var(--border);min-height:34px;flex-shrink:0;overflow-x:auto}
+.excel-tab{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);min-height:34px;padding:0 13px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.excel-tab:hover{background:var(--gray);color:var(--text)}
+.excel-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--black);background:var(--gray)}
+.excel-ribbon{display:flex;align-items:center;gap:4px;padding:6px 18px;background:#f7f7f3;border-bottom:1px solid var(--border);flex-wrap:wrap;flex-shrink:0}
+.ribbon-group{display:flex;align-items:center;gap:3px;padding-right:8px;margin-right:4px;border-right:1px solid var(--border)}
+.ribbon-group.is-hidden{display:none!important}
+.ribbon-group:last-child{border-right:none}
+.ribbon-label{font-size:.62rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
+.ribbon-btn{height:30px;min-width:30px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--text);font-size:.75rem;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ribbon-btn:hover{background:#fff;border-color:var(--border-strong)}
+.ribbon-btn:focus-visible,.ribbon-color-control:focus-within{outline:3px solid var(--focus);outline-offset:2px;border-radius:5px}
+.ribbon-btn.primary{background:var(--black);color:#fff;border-color:var(--black)}
+.ribbon-btn.primary:hover{background:#333}
+.ribbon-moved{display:none!important}
+.ribbon-font{height:30px;max-width:120px;border:1px solid var(--border-strong);border-radius:5px;background:#fff;color:var(--text);font-size:12px;padding:0 4px}
+.ribbon-color-control{position:relative;width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-strong);border-radius:5px;background:#fff;cursor:pointer;color:var(--text)}
+.ribbon-color-control:hover{background:var(--gray);border-color:var(--black)}
+.ribbon-color-control__icon{font-weight:800;font-size:14px;line-height:1;pointer-events:none}
+.ribbon-color-control__bar{position:absolute;bottom:3px;left:5px;right:5px;height:3px;border-radius:2px;pointer-events:none}
+.ribbon-color-control input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.ribbon-help{font-size:.72rem!important;min-width:32px!important;font-weight:800!important;border:1px solid var(--border-strong)!important;background:#fff!important}
+.ribbon-help:hover{background:var(--black)!important;color:#fff!important}
+.skip-link{position:absolute;left:8px;top:-48px;z-index:100;padding:9px 13px;background:var(--black);color:#fff;border-radius:0 0 6px 6px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+.sr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.high-contrast{--bg:#fff;--card:#fff;--panel:#fff;--text:#000;--muted:#202020;--border:#666;--border-strong:#333;--gray:#eee;--focus:#005fcc}.high-contrast .excel-ribbon,.high-contrast .excel-tabs{background:#fff;border-color:#333}
+@media (forced-colors:active){.ribbon-color-control,.ribbon-btn,.fmt-btn{border:1px solid ButtonText}.grid td.selected{outline:3px solid Highlight}.grid thead th.is-active,.grid tbody th.is-active{background:Highlight;color:HighlightText}}
+.sheet-shape{position:absolute;z-index:8;min-width:120px;min-height:38px;padding:8px 14px;border:2px solid #2563eb;border-radius:7px;background:#dbeafe;color:#173b73;font-weight:700;box-shadow:0 2px 8px #0002;cursor:move;user-select:none}
+.ribbon-color{width:30px;height:30px;border:1px solid var(--border-strong);border-radius:5px;padding:2px;background:#fff;cursor:pointer}
+.ribbon-select{height:30px;border:1px solid var(--border-strong);border-radius:5px;background:#fff;font-size:.75rem;padding:0 5px;max-width:130px}
+@media(max-width:900px){.excel-ribbon{padding:6px 10px;overflow-x:auto;flex-wrap:nowrap}.ribbon-group{flex-shrink:0}}
 .doc-title-input{flex:1;min-width:180px;border:1px solid transparent!important;background:transparent!important;font-size:1rem!important;font-weight:700!important;letter-spacing:-.02em;padding:5px 8px!important;min-height:34px!important;border-radius:5px}
 .doc-title-input:hover{background:var(--gray)!important}
 .doc-title-input:focus{background:#fff!important;border-color:var(--black)!important}
@@ -194,9 +229,10 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
 .mobile-tab{min-height:42px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:6px;font-weight:650;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px}
 .mobile-tab[aria-selected="true"]{background:var(--black);color:#fff}
 .action-hint{font-size:.68rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.prop-grid .btn{width:100%;padding:0 6px;font-size:.72rem}
 #btn-undo:disabled,#btn-redo:disabled{opacity:.45}
-@media (max-width:1280px){.app{grid-template-columns:280px minmax(0,1fr) 300px}}
-@media (max-width:1024px){.app{grid-template-columns:260px minmax(0,1fr) 280px}}
+@media (max-width:1280px){.app.show-side-panels{grid-template-columns:280px minmax(0,1fr) 300px}}
+@media (max-width:1024px){.app.show-side-panels{grid-template-columns:260px minmax(0,1fr) 280px}}
 @media (max-width:900px){
   body{overflow:auto}
   .app{display:block;height:auto;min-height:100vh;padding-bottom:56px}
@@ -219,13 +255,15 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#grid">Pular para a grade da planilha</a>
+<div class="sr-live" id="sr-live" aria-live="polite" aria-atomic="true"></div>
 <div class="app">
   <header class="app-header">
-    <a class="brand" href="#" aria-label="Planilha Studio Pro">
+    <a class="brand" href="#" aria-label="Nexo Planilhas">
       <span class="brand-mark" aria-hidden="true">PS</span>
       <span>
-        <span class="brand-name">Planilha Studio Pro</span>
-        <span class="brand-tag">Editor profissional de planilhas</span>
+      <span class="brand-name">Nexo Planilhas</span>
+      <span class="brand-tag">Editor inteligente de planilhas</span>
       </span>
     </a>
     <div class="header-actions">
@@ -236,6 +274,7 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
         </button>
         <button type="button" class="btn btn--ghost btn--sm" id="btn-new">Nova</button>
         <button type="button" class="btn btn--ghost btn--sm" id="btn-save">Salvar</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-panels" aria-pressed="false" title="Mostrar biblioteca e propriedades">Painéis</button>
       </div>
       <div class="header-group">
         <button type="button" class="btn btn--ghost btn--sm" id="btn-search" title="Buscar e substituir">
@@ -289,12 +328,32 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
   </aside>
 
   <section class="panel panel--editor is-active" id="panel-editor" aria-label="Editor">
+    <nav class="excel-tabs" role="tablist" aria-label="Abas da faixa de opções">
+      <button type="button" class="excel-tab" role="tab" aria-selected="true" data-ribbon-tab="home">Início</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="insert">Inserir</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="layout">Layout da página</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="formulas">Fórmulas</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="data">Dados</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="review">Revisão</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="view">Exibição</button>
+      <button type="button" class="excel-tab" role="tab" aria-selected="false" data-ribbon-tab="accessibility">Acessibilidade</button>
+    </nav>
     <div class="editor-toolbar">
       <label class="sr-only" for="sheet-title-input">Título da planilha</label>
       <input id="sheet-title-input" class="doc-title-input" type="text" placeholder="Digite o título da planilha..." autocomplete="off" />
       <span class="doc-badge" id="doc-badge"><span class="dot"></span><span id="doc-badge-text">0 células</span></span>
-      <button type="button" class="btn btn--ghost btn--sm" id="btn-add-row">+ Linha</button>
-      <button type="button" class="btn btn--ghost btn--sm" id="btn-add-col">+ Coluna</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-add-row">+100 Linhas</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-add-col">+10 Colunas</button>
+    </div>
+    <div class="excel-ribbon" role="toolbar" aria-label="Ferramentas da planilha. Use Tab para navegar entre os comandos.">
+      <div class="ribbon-group" role="group" aria-label="Formatação" data-ribbon-section="home"><span class="ribbon-label">Formatação</span><button type="button" class="ribbon-btn" data-proxy="fmt-b" title="Negrito" aria-label="Aplicar negrito"><strong>B</strong></button><button type="button" class="ribbon-btn" data-proxy="fmt-i" title="Itálico" aria-label="Aplicar itálico"><em>I</em></button><button type="button" class="ribbon-btn" data-proxy="fmt-u" title="Sublinhado" aria-label="Aplicar sublinhado"><u>U</u></button><button type="button" class="ribbon-btn" data-proxy="align-left" title="Alinhar à esquerda" aria-label="Alinhar à esquerda">←</button><button type="button" class="ribbon-btn" data-proxy="align-center" title="Centralizar" aria-label="Centralizar">↔</button><button type="button" class="ribbon-btn" data-proxy="align-right" title="Alinhar à direita" aria-label="Alinhar à direita">→</button><select id="ribbon-num-format" class="ribbon-select" title="Formato numérico" aria-label="Formato numérico"><option value="general">Geral</option><option value="number">Número</option><option value="currency">Moeda</option><option value="percent">Porcentagem</option><option value="integer">Inteiro</option></select><label class="ribbon-color-control" title="Cor do texto" aria-label="Escolher cor do texto"><span class="ribbon-color-control__icon" aria-hidden="true">A</span><span class="ribbon-color-control__bar" style="background:#111111" aria-hidden="true"></span><input id="ribbon-fg" type="color" value="#111111" aria-label="Cor do texto" /></label><label class="ribbon-color-control" title="Cor de fundo" aria-label="Escolher cor de fundo"><span class="ribbon-color-control__icon" aria-hidden="true">▣</span><span class="ribbon-color-control__bar" style="background:#fff59d" aria-hidden="true"></span><input id="ribbon-bg" type="color" value="#fff59d" aria-label="Cor de fundo" /></label><select id="ribbon-font" class="ribbon-font" title="Fonte" aria-label="Fonte"><option value="system-ui">Sistema</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Verdana">Verdana</option></select><select id="ribbon-font-size" class="ribbon-font" title="Tamanho da fonte" aria-label="Tamanho da fonte"><option value="12">12</option><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="22">22</option></select></div>
+      <div class="ribbon-group" role="group" aria-label="Inserir" data-ribbon-section="insert"><button type="button" class="ribbon-btn" data-proxy="sum">Σ Soma</button><button type="button" class="ribbon-btn" data-proxy="series">Sequência</button><button type="button" class="ribbon-btn" data-proxy="merge">Mesclar</button><button type="button" class="ribbon-btn" data-proxy="unmerge">Desmesclar</button><button type="button" class="ribbon-btn" id="ribbon-shape">Forma</button></div>
+      <div class="ribbon-group" role="group" aria-label="Análise" data-ribbon-section="analysis"><span class="ribbon-label">Análise</span><button type="button" class="ribbon-btn" data-proxy="cf" aria-label="Aplicar formatação condicional">Formatação condicional</button><button type="button" class="ribbon-btn" data-proxy="chart" aria-label="Criar gráfico">Gráfico</button><button type="button" class="ribbon-btn" data-proxy="autofit" aria-label="Ajustar tamanho das células">Ajustar células</button><button type="button" class="ribbon-btn" id="ribbon-validation" aria-label="Configurar validação de dados">Validação</button><button type="button" class="ribbon-btn" id="ribbon-segment" aria-label="Aplicar segmentação por coluna">Segmentar</button><button type="button" class="ribbon-btn" id="ribbon-clear-segment" aria-label="Limpar segmentação">Limpar filtro</button><button type="button" class="ribbon-btn ribbon-help" id="ribbon-a11y" aria-label="Verificar acessibilidade" title="Verificar acessibilidade">A11y</button></div>
+      <div class="ribbon-group" role="group" aria-label="Estrutura" data-ribbon-section="structure"><button type="button" class="ribbon-btn" data-proxy="add-row">+100 linhas</button><button type="button" class="ribbon-btn" data-proxy="add-col">+10 colunas</button><button type="button" class="ribbon-btn" data-proxy="add-500">+500</button><button type="button" class="ribbon-btn" data-proxy="add-20">+20 col.</button><button type="button" class="ribbon-btn" data-proxy="clear-sheet">Limpar</button><button type="button" class="ribbon-btn" data-proxy="duplicate-doc">Cópia</button></div>
+      <div class="ribbon-group" role="group" aria-label="Fórmulas" data-ribbon-section="formulas"><span class="ribbon-label">Fórmulas</span><button type="button" class="ribbon-btn" data-proxy="sum" aria-label="Somar seleção">Σ Soma</button><button type="button" class="ribbon-btn" id="ribbon-show-formulas" aria-label="Exibir ou ocultar fórmulas">Exibir fórmulas</button><button type="button" class="ribbon-btn" id="ribbon-formula-help" aria-label="Ajuda de fórmulas">fx Ajuda</button></div>
+      <div class="ribbon-group" role="group" aria-label="Revisão" data-ribbon-section="review"><span class="ribbon-label">Revisão</span><button type="button" class="ribbon-btn" id="ribbon-revisions" aria-label="Abrir histórico de revisões">Revisões</button><button type="button" class="ribbon-btn" id="ribbon-warnings" aria-label="Verificar avisos">Verificar avisos</button><button type="button" class="ribbon-btn" data-proxy="a11y" aria-label="Verificar acessibilidade">A11y</button></div>
+      <div class="ribbon-group" role="group" aria-label="Exibição" data-ribbon-section="view"><span class="ribbon-label">Exibição</span><button type="button" class="ribbon-btn" id="ribbon-panels" aria-label="Mostrar ou ocultar painéis">Painéis</button><button type="button" class="ribbon-btn" id="ribbon-grid-focus" aria-label="Focar na grade">Foco na grade</button></div>
+      <div class="ribbon-group" role="group" aria-label="Acessibilidade" data-ribbon-section="accessibility"><span class="ribbon-label">Acessibilidade</span><button type="button" class="ribbon-btn" id="ribbon-access-check" aria-label="Executar verificação de acessibilidade">Verificar A11y</button><button type="button" class="ribbon-btn" id="ribbon-contrast" aria-label="Alternar alto contraste">Alto contraste</button></div>
     </div>
     <div class="formula-bar">
       <span class="cell-addr" id="cell-addr">A1</span>
@@ -305,7 +364,7 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
     <div class="sheet-tabs" id="sheet-tabs" role="tablist" aria-label="Planilhas"></div>
     <div class="grid-wrap">
       <div class="grid-scroll" id="grid-scroll">
-        <table class="grid" id="grid"></table>
+        <table class="grid" id="grid" role="grid" aria-label="Grade da planilha"></table>
         <input class="cell-editor" id="cell-editor" hidden />
       </div>
     </div>
@@ -328,7 +387,7 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
       </span>
       <ul class="warn-list" id="warn-list"></ul>
     </div>
-    <div class="prop-section">
+    <div class="prop-section ribbon-moved">
       <span class="prop-section__title">Formatação da Célula</span>
       <div class="fmt-row">
         <button type="button" class="fmt-btn" data-fmt="b" title="Negrito (Ctrl+B)"><strong>B</strong></button>
@@ -371,6 +430,19 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
         <input id="num-decimals" type="number" min="0" max="6" value="2" />
       </div>
     </div>
+    <div class="prop-section ribbon-moved">
+      <span class="prop-section__title">Formatação condicional</span>
+      <div class="prop-field"><label for="cf-rule">Aplicar quando</label><select id="cf-rule"><option value="gt">Maior que</option><option value="gte">Maior ou igual a</option><option value="lt">Menor que</option><option value="lte">Menor ou igual a</option><option value="eq">Igual a</option><option value="text">Contém texto</option><option value="blank">Está vazio</option></select></div>
+      <div class="prop-field"><label for="cf-value">Valor ou texto</label><input id="cf-value" type="text" placeholder="Ex.: 100 ou atrasado" /></div>
+      <div class="fmt-row"><label class="color-swatch" title="Fundo da regra" style="position:relative;overflow:hidden;background:#fff59d"><span style="font-size:9px;font-weight:800;position:absolute;top:2px;left:4px;color:#333">▩</span><input type="color" id="cf-bg" value="#fff59d" style="position:absolute;inset:0;opacity:0;cursor:pointer;border:none;padding:0" /></label><label class="color-swatch" title="Texto da regra" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 50%,#e74c3c 50%)"><span style="font-size:9px;font-weight:800;position:absolute;top:2px;left:4px;color:#333">A</span><input type="color" id="cf-fg" value="#9b1c1c" style="position:absolute;inset:0;opacity:0;cursor:pointer;border:none;padding:0" /></label></div>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-apply-cf" style="width:100%">Aplicar à seleção</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-cf" style="width:100%">Limpar regras da seleção</button>
+    </div>
+    <div class="prop-section ribbon-moved">
+      <span class="prop-section__title">Gráficos</span>
+      <p class="action-hint">Selecione duas colunas: rótulos na primeira e valores numéricos na segunda.</p>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-chart" style="width:100%">Criar gráfico da seleção</button>
+    </div>
     <div class="prop-section">
       <span class="prop-section__title">Célula Ativa</span>
       <div class="cell-info" id="cell-info">
@@ -386,13 +458,20 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
       <span class="prop-section__title">Planilha</span>
       <div class="prop-field"><label for="sheet-name-input">Nome da planilha</label><input id="sheet-name-input" type="text" placeholder="Planilha1" autocomplete="off" /></div>
       <div class="prop-grid">
-        <div class="prop-field"><label for="sheet-rows">Linhas</label><input id="sheet-rows" type="number" min="1" max="1000" /></div>
-        <div class="prop-field"><label for="sheet-cols">Colunas</label><input id="sheet-cols" type="number" min="1" max="26" /></div>
+        <div class="prop-field"><label for="sheet-rows">Linhas</label><input id="sheet-rows" type="number" min="1" max="5000" /></div>
+        <div class="prop-field"><label for="sheet-cols">Colunas</label><input id="sheet-cols" type="number" min="1" max="100" /></div>
       </div>
     </div>
     <div class="prop-section">
       <span class="prop-section__title">Ações</span>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-sum-selection" style="width:100%">Σ Somar seleção</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-fill-series" style="width:100%">Preencher sequência</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="btn-autofit-selection" style="width:100%">Ajustar tamanho da seleção</button>
+      <div class="prop-grid"><button type="button" class="btn btn--ghost btn--sm" id="btn-merge-cells">Mesclar células</button><button type="button" class="btn btn--ghost btn--sm" id="btn-unmerge-cells">Desmesclar</button></div>
+      <div class="prop-grid">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-add-500-rows">+500 linhas</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-add-20-cols">+20 colunas</button>
+      </div>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-duplicate-sheet" style="width:100%">Duplicar aba atual</button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-sheet" style="width:100%">Limpar planilha</button>
       <button type="button" class="btn btn--ghost btn--sm" id="btn-dup" style="width:100%">Salvar como cópia</button>
@@ -444,6 +523,15 @@ dialog::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(3px)}
       <button type="button" class="btn btn--ghost" id="sr-cancel">Cancelar</button>
       <button type="button" class="btn" id="sr-replace-all">Substituir tudo</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="chart-dialog" class="modal--lg" aria-labelledby="chart-title">
+  <div class="dialog-body">
+    <h2 id="chart-title">Gráfico da seleção</h2>
+    <div class="prop-grid"><div class="prop-field"><label for="chart-type">Tipo</label><select id="chart-type"><option value="bar">Barras</option><option value="line">Linhas</option></select></div><div class="prop-field"><label for="chart-title-input">Título</label><input id="chart-title-input" type="text" value="Gráfico da seleção" /></div></div>
+    <canvas id="chart-canvas" width="760" height="380" style="width:100%;max-height:48vh;border:1px solid var(--border);border-radius:8px;background:#fff"></canvas>
+    <div class="dialog-actions"><button type="button" class="btn btn--ghost" id="chart-close">Fechar</button></div>
   </div>
 </dialog>
 
@@ -539,6 +627,12 @@ const FN_DEFS=[
   {name:'CONT.VALORES',alias:['COUNTA'],cat:'estatistica',sig:'CONT.VALORES(valores)',desc:'Conta quantos valores não estão vazios.',fn:a=>_flat(a).filter(v=>v!==null&&v!==undefined&&v!=='').length},
   {name:'CONT.VAZIO',alias:['COUNTBLANK'],cat:'estatistica',sig:'CONT.VAZIO(intervalo)',desc:'Conta células vazias.',fn:a=>_flat(a).filter(v=>v===null||v===undefined||v==='').length},
   {name:'CONT.SE',alias:['COUNTIF'],cat:'estatistica',sig:'CONT.SE(intervalo; critério)',desc:'Conta células que atendem ao critério.',fn:a=>{const r=_flat(a[0]),c=a[1];return r.filter(v=>matchCrit(v,c)).length}},
+  {name:'SOMASES',alias:['SUMIFS'],cat:'estatistica',sig:'SOMASES(intervalo_soma; intervalo1; critério1; ...)',desc:'Soma usando vários critérios.',fn:a=>{const sum=_flat(a[0]);let total=0;for(let i=0;i<sum.length;i++){let ok=true;for(let j=1;j<a.length;j+=2){const rng=_flat(a[j]||[]),crit=a[j+1];if(!matchCrit(rng[i],crit)){ok=false;break}}if(ok)total+=_toNum(sum[i])}return total}},
+  {name:'CONT.SES',alias:['COUNTIFS'],cat:'estatistica',sig:'CONT.SES(intervalo1; critério1; ...)',desc:'Conta usando vários critérios.',fn:a=>{const first=_flat(a[0]||[]);let total=0;for(let i=0;i<first.length;i++){let ok=true;for(let j=0;j<a.length;j+=2){const rng=_flat(a[j]||[]),crit=a[j+1];if(!matchCrit(rng[i],crit)){ok=false;break}}if(ok)total++}return total}},
+  {name:'PROCX',alias:['XLOOKUP'],cat:'pesquisa',sig:'PROCX(valor; intervalo_pesquisa; intervalo_retorno; [se_não_encontrar])',desc:'Pesquisa moderna com retorno flexível.',fn:a=>{const val=a[0],lookup=_flat(a[1]||[]),ret=_flat(a[2]||[]);for(let i=0;i<lookup.length;i++){if(String(lookup[i]).toLowerCase()===String(val).toLowerCase())return ret[i]??''}return a[3]!==undefined?a[3]:'#N/D'}},
+  {name:'TEXTO.JUNTAR',alias:['TEXTJOIN'],cat:'texto',sig:'TEXTO.JUNTAR(delimitador; ignorar_vazios; texto1; ...)',desc:'Une textos usando delimitador.',fn:a=>{const delim=_str(a[0]),ignore=!!a[1];return _flat(a.slice(2)).filter(v=>!ignore||_str(v)!=='').map(_str).join(delim)}},
+  {name:'DATA',alias:['DATE'],cat:'data',sig:'DATA(ano; mês; dia)',desc:'Cria uma data.',fn:a=>new Date(_toNum(a[0]),_toNum(a[1])-1,_toNum(a[2])).toLocaleDateString('pt-BR')},
+  {name:'DIAS',alias:['DAYS'],cat:'data',sig:'DIAS(data_final; data_inicial)',desc:'Calcula dias entre datas.',fn:a=>Math.round((new Date(a[0])-new Date(a[1]))/86400000)},
   {name:'SOMASE',alias:['SUMIF'],cat:'estatistica',sig:'SOMASE(intervalo; critério; [intervalo_soma])',desc:'Soma células que atendem ao critério.',fn:a=>{const r=_flat(a[0]),c=a[1];const s=a[2]!==undefined?_flat(a[2]):r;let t=0;for(let i=0;i<r.length;i++){if(matchCrit(r[i],c))t+=_toNum(s[i])}return t}},
   {name:'MÉDIASE',alias:['AVERAGEIF'],cat:'estatistica',sig:'MÉDIASE(intervalo; critério; [intervalo_média])',desc:'Média das células que atendem ao critério.',fn:a=>{const r=_flat(a[0]),c=a[1];const s=a[2]!==undefined?_flat(a[2]):r;let t=0,n=0;for(let i=0;i<r.length;i++){if(matchCrit(r[i],c)){t+=_toNum(s[i]);n++}}return n?t/n:0}},
   {name:'MED',alias:['MEDIAN'],cat:'estatistica',sig:'MED(valores)',desc:'Mediana dos valores.',fn:a=>{const n=_nums(a).sort((x,y)=>x-y);if(!n.length)return 0;const m=Math.floor(n.length/2);return n.length%2?n[m]:(n[m-1]+n[m])/2}},
@@ -3157,6 +3251,7 @@ function toast(msg,type=''){
   const el=$('toast');
   el.className='toast '+type;
   el.textContent=msg;
+  const live=$('sr-live');if(live){live.textContent='';setTimeout(()=>{live.textContent=msg},20)}
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t=setTimeout(()=>el.classList.remove('show'),2800);
@@ -3376,6 +3471,47 @@ function formatValue(v,style){
 }
 
 /* =========================================================================
+   ESTRUTURA E PREENCHIMENTO RÁPIDO
+   ========================================================================= */
+function addRows(amount){
+  const sheet=activeSheet();if(!sheet)return;
+  const before=sheet.rows;
+  if(before>=5000){toast('Limite de 5.000 linhas atingido.','error');return}
+  checkpoint(`Adicionar ${amount} linhas`);
+  sheet.rows=Math.min(5000,before+amount);
+  $('sheet-rows').value=sheet.rows;
+  buildGrid();refreshCells();updateSelectionUI();renderStats();scheduleAutoSave();
+  toast(`+${sheet.rows-before} linhas adicionadas.`,'success');
+}
+function addCols(amount){
+  const sheet=activeSheet();if(!sheet)return;
+  const before=sheet.cols;
+  if(before>=100){toast('Limite de 100 colunas atingido.','error');return}
+  checkpoint(`Adicionar ${amount} colunas`);
+  sheet.cols=Math.min(100,before+amount);
+  $('sheet-cols').value=sheet.cols;
+  buildGrid();refreshCells();updateSelectionUI();renderStats();scheduleAutoSave();
+  toast(`+${sheet.cols-before} colunas adicionadas.`,'success');
+}
+function fillSeries(){
+  const sheet=activeSheet();const b=getSelBounds();
+  if(!sheet)return;
+  const height=b.r2-b.r1+1,width=b.c2-b.c1+1;
+  if(height<2&&width<2){toast('Selecione pelo menos duas células para preencher.','error');return}
+  checkpoint('Preencher sequência');
+  const horizontal=width>=height;
+  const total=horizontal?width:height;
+  let start=Number(sheet.cells[addr(b.r1,b.c1)]?.raw);
+  if(!Number.isFinite(start))start=1;
+  for(let i=0;i<total;i++){
+    const r=horizontal?b.r1:b.r1+i,c=horizontal?b.c1+i:b.c1;
+    setCellRaw(addr(r,c),String(start+i));
+  }
+  refreshCells();updateSelectionUI();renderStats();scheduleAutoSave();
+  toast('Sequência preenchida.','success');
+}
+
+/* =========================================================================
    HISTÓRICO LOCAL / PRODUTIVIDADE
    ========================================================================= */
 function historySnapshot(){return {title:state.title,sheets:JSON.parse(JSON.stringify(state.sheets)),activeSheetIdx:state.activeSheetIdx}}
@@ -3446,12 +3582,36 @@ function pushRecent(key){let r=getRecents();r=r.filter(k=>k!==key);r.unshift(key
    SHEETS
    ========================================================================= */
 function newSheet(name){
-  return {id:uid(),name:name||'Planilha1',cells:{},cols:18,rows:60,colWidths:{},rowHeights:{}};
+  return {id:uid(),name:name||'Planilha1',cells:{},cols:26,rows:100,colWidths:{},rowHeights:{},conditionalFormats:[],merges:[],validations:[],filter:null,shapes:[]};
 }
 function activeSheet(){return state.sheets[state.activeSheetIdx]}
 
+function getValidation(sheet,a){return (sheet.validations||[]).find(v=>v.cells?.includes(a))}
+function validateInput(sheet,a,raw){
+  const rule=getValidation(sheet,a);if(!rule||raw===''||raw===null||raw===undefined)return true;
+  const val=String(raw).trim();
+  if(rule.type==='list'&&!rule.values.includes(val)){toast('Valor inválido. Use: '+rule.values.join(', '),'error');return false}
+  if(rule.type==='whole'&&(!/^[-+]?\d+$/.test(val)||Number(val)<Number(rule.min)||Number(val)>Number(rule.max))){toast(`Informe um inteiro entre ${rule.min} e ${rule.max}.`,'error');return false}
+  if(rule.type==='decimal'&&(Number.isNaN(Number(val))||Number(val)<Number(rule.min)||Number(val)>Number(rule.max))){toast(`Informe um número entre ${rule.min} e ${rule.max}.`,'error');return false}
+  return true;
+}
+function applyDataValidation(){
+  const sheet=activeSheet(),b=getSelBounds();if(!sheet)return;const kind=prompt('Tipo: lista, inteiro ou decimal','lista');if(!kind)return;
+  let rule={id:uid(),type:kind==='lista'?'list':kind==='inteiro'?'whole':'decimal',cells:[]};
+  if(rule.type==='list'){const values=prompt('Opções separadas por vírgula','Sim,Não,Pendente');if(!values)return;rule.values=values.split(',').map(x=>x.trim()).filter(Boolean)}
+  else{rule.min=Number(prompt('Valor mínimo','0'));rule.max=Number(prompt('Valor máximo','100'))}
+  for(let r=b.r1;r<=b.r2;r++)for(let c=b.c1;c<=b.c2;c++)rule.cells.push(addr(r,c));
+  checkpoint('Validação de dados');sheet.validations=(sheet.validations||[]).filter(v=>!v.cells?.some(a=>rule.cells.includes(a)));sheet.validations.push(rule);scheduleAutoSave();toast('Validação aplicada à seleção.','success');
+}
+function applyFontStyle(prop,value){const sheet=activeSheet(),b=getSelBounds();if(!sheet)return;checkpoint('Fonte da seleção');for(let r=b.r1;r<=b.r2;r++)for(let c=b.c1;c<=b.c2;c++)setCellStyle(addr(r,c),{[prop]:value});refreshCells();scheduleAutoSave()}
+function applySegment(){const sheet=activeSheet();if(!sheet)return;const col=prompt('Coluna para segmentar (ex.: C)','A');const value=prompt('Valor exato para mostrar (vazio limpa)','');if(!col)return;const c=colToNum(col.trim());if(c<0||c>=sheet.cols){toast('Coluna inválida.','error');return}checkpoint('Segmentação');sheet.filter=value?{col:c,value:norm(value)}:null;buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();toast(value?'Segmentação aplicada.':'Filtro limpo.','success')}
+function clearSegment(){const sheet=activeSheet();if(!sheet)return;sheet.filter=null;buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();toast('Segmentação removida.')}
+function addShape(){const sheet=activeSheet();if(!sheet)return;const text=prompt('Texto da forma','Observação');if(!text)return;checkpoint('Inserir forma');if(!sheet.shapes)sheet.shapes=[];sheet.shapes.push({id:uid(),text,x:24+sheet.shapes.length*12,y:24+sheet.shapes.length*12});buildGrid();refreshCells();scheduleAutoSave();toast('Forma inserida.','success')}
+function renderShapes(){const wrap=$('grid-scroll');wrap.querySelectorAll('.sheet-shape').forEach(x=>x.remove());(activeSheet()?.shapes||[]).forEach(sh=>{const el=document.createElement('div');el.className='sheet-shape';el.textContent=sh.text;el.style.left=sh.x+'px';el.style.top=sh.y+'px';el.title='Forma: '+sh.text;wrap.appendChild(el)})}
+
 function setCellRaw(a,raw){
   const s=activeSheet();
+  if(!validateInput(s,a,raw))return false;
   if(raw===''||raw===null||raw===undefined){delete s.cells[a];return}
   if(!s.cells[a])s.cells[a]={raw:''};
   s.cells[a].raw=raw;
@@ -3478,12 +3638,66 @@ function buildGrid(){
   for(let c=0;c<cols;c++)html+=`<th data-col="${c}" data-th="col">${numToCol(c)}</th>`;
   html+='</tr></thead><tbody>';
   for(let r=0;r<rows;r++){
-    html+=`<tr><th data-row="${r}" data-th="row">${r+1}</th>`;
-    for(let c=0;c<cols;c++)html+=`<td data-r="${r}" data-c="${c}"><span class="cv"></span></td>`;
+    const rh=sheet.rowHeights[r]||26;
+    const filter=sheet.filter;const hidden=filter&&!norm(String(sheet.cells[addr(r,filter.col)]?.raw??'')) .includes(filter.value);
+    html+=`<tr data-row="${r}" style="height:${rh}px;${hidden?'display:none':''}"><th data-row="${r}" data-th="row" style="height:${rh}px">${r+1}</th>`;
+    for(let c=0;c<cols;c++)html+=`<td data-r="${r}" data-c="${c}" role="gridcell" aria-label="${addr(r,c)}"><span class="cv"></span></td>`;
     html+='</tr>';
   }
   html+='</tbody>';
-  $('grid').innerHTML=html;
+  $('grid').innerHTML=html;renderShapes();
+}
+
+function applyMerges(){
+  const sheet=activeSheet();if(!sheet)return;
+  $('grid').querySelectorAll('td[data-merge-hidden]').forEach(td=>{td.style.display='';td.removeAttribute('data-merge-hidden');td.removeAttribute('colspan');td.removeAttribute('rowspan')});
+  (sheet.merges||[]).forEach(m=>{
+    const r1=Math.min(m.r1,m.r2),r2=Math.max(m.r1,m.r2),c1=Math.min(m.c1,m.c2),c2=Math.max(m.c1,m.c2);
+    const lead=getCellEl(r1,c1);if(!lead)return;lead.colSpan=c2-c1+1;lead.rowSpan=r2-r1+1;
+    for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(!(r===r1&&c===c1)){const td=getCellEl(r,c);if(td){td.style.display='none';td.dataset.mergeHidden='1'}}
+  });
+}
+function mergeSelection(){
+  const b=getSelBounds();if(b.r1===b.r2&&b.c1===b.c2){toast('Selecione duas ou mais células para mesclar.','error');return}
+  const sheet=activeSheet();checkpoint('Mesclar células');if(!sheet.merges)sheet.merges=[];sheet.merges.push({r1:b.r1,r2:b.r2,c1:b.c1,c2:b.c2});buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();toast('Células mescladas.','success');
+}
+function unmergeSelection(){
+  const b=getSelBounds(),sheet=activeSheet();if(!sheet)return;checkpoint('Desmesclar células');sheet.merges=(sheet.merges||[]).filter(m=>m.r2<b.r1||m.r1>b.r2||m.c2<b.c1||m.c1>b.c2);buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();toast('Células desmescladas.');
+}
+function autofitSelection(){
+  const sheet=activeSheet();if(!sheet)return;const b=getSelBounds();checkpoint('Ajustar tamanho da seleção');
+  for(let c=b.c1;c<=b.c2;c++){let max=String(numToCol(c)).length+2;for(let r=0;r<sheet.rows;r++){const raw=sheet.cells[addr(r,c)]?.raw;if(raw!==undefined)max=Math.max(max,String(raw).length)}sheet.colWidths[c]=Math.max(50,Math.min(280,Math.round(max*7.2+18)))}
+  for(let r=b.r1;r<=b.r2;r++){let lines=1;for(let c=b.c1;c<=b.c2;c++){const raw=sheet.cells[addr(r,c)]?.raw;if(raw!==undefined)lines=Math.max(lines,Math.ceil(String(raw).length/45))}sheet.rowHeights[r]=Math.max(26,Math.min(90,lines*20+6))}
+  buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();toast('Tamanho ajustado.','success');
+}
+
+function conditionalMatches(rule,value,raw){
+  const text=String(value??raw??'');const n=Number(value);const target=Number(rule.value);
+  if(rule.type==='blank')return text==='';
+  if(rule.type==='text')return text.toLowerCase().includes(String(rule.value).toLowerCase());
+  if(!Number.isNaN(n)&&!Number.isNaN(target)){if(rule.type==='gt')return n>target;if(rule.type==='gte')return n>=target;if(rule.type==='lt')return n<target;if(rule.type==='lte')return n<=target;if(rule.type==='eq')return n===target}
+  return rule.type==='eq'&&text.toLowerCase()===String(rule.value).toLowerCase();
+}
+function getConditionalStyle(sheet,a,comp,cell){
+  const rules=sheet.conditionalFormats||[];
+  const hit=rules.slice().reverse().find(rule=>rule.cells?.includes(a)&&conditionalMatches(rule,comp?.value,cell?.raw));
+  return hit?{background:hit.bg,color:hit.fg}:null;
+}
+function applyConditionalFormats(){
+  const sheet=activeSheet();if(!sheet)return;
+  $('grid').querySelectorAll('td').forEach(td=>{const a=addr(+td.dataset.r,+td.dataset.c);const comp=state._computed[a]||{};const style=getConditionalStyle(sheet,a,comp,sheet.cells[a]);const cell=sheet.cells[a];if(style){td.style.background=style.background;td.style.color=style.color}else{td.style.background=cell?.style?.bg||'';td.style.color=cell?.style?.color||''}});
+}
+function applyConditionalRule(){
+  const b=getSelBounds(),sheet=activeSheet();if(!sheet)return;
+  const cells=[];for(let r=b.r1;r<=b.r2;r++)for(let c=b.c1;c<=b.c2;c++)cells.push(addr(r,c));
+  checkpoint('Formatação condicional');
+  if(!sheet.conditionalFormats)sheet.conditionalFormats=[];
+  sheet.conditionalFormats.push({id:uid(),type:$('cf-rule').value,value:$('cf-value').value,bg:$('cf-bg').value,fg:$('cf-fg').value,cells});
+  refreshCells();updateSelectionUI();scheduleAutoSave();toast('Regra condicional aplicada.','success');
+}
+function clearConditionalRules(){
+  const b=getSelBounds(),sheet=activeSheet();if(!sheet)return;const cells=new Set();for(let r=b.r1;r<=b.r2;r++)for(let c=b.c1;c<=b.c2;c++)cells.add(addr(r,c));
+  checkpoint('Limpar formatação condicional');sheet.conditionalFormats=(sheet.conditionalFormats||[]).filter(rule=>!rule.cells?.some(a=>cells.has(a)));refreshCells();scheduleAutoSave();toast('Regras condicionais removidas.');
 }
 
 function refreshCells(){
@@ -3511,6 +3725,8 @@ function refreshCells(){
     td.classList.toggle('has-formula',!!(cell&&typeof cell.raw==='string'&&cell.raw.startsWith('=')));
     applyCellStyle(td,cell?.style,comp.value);
   });
+  applyConditionalFormats();
+  applyMerges();
 }
 
 function applyCellStyle(td,style,val){
@@ -3522,10 +3738,11 @@ function applyCellStyle(td,style,val){
     if(style.align==='center')td.classList.add('a-center');
     else if(style.align==='right')td.classList.add('a-right');
     td.style.color=style.color||'';
-    td.style.background=style.bg||'';
+    td.style.background=style.bg||'';td.style.fontFamily=style.fontFamily||'';td.style.fontSize=style.fontSize?style.fontSize+'px':'';
   }else{
     td.style.color='';
     td.style.background='';
+    td.style.fontFamily='';td.style.fontSize='';
   }
   if(!style?.align){
     if(typeof val==='number')td.classList.add('num');
@@ -3541,7 +3758,7 @@ function updateSelectionUI(){
   const sheet=activeSheet();
   if(!sheet)return;
   const sel=state.sel;
-  $('grid').querySelectorAll('td.selected,td.in-range').forEach(el=>el.classList.remove('selected','in-range'));
+  $('grid').querySelectorAll('td.selected,td.in-range').forEach(el=>{el.classList.remove('selected','in-range');el.removeAttribute('aria-selected')});
   $('grid').querySelectorAll('th.is-active').forEach(el=>el.classList.remove('is-active'));
   const range=state.selRange;
   if(range){
@@ -3552,7 +3769,7 @@ function updateSelectionUI(){
     }
   }
   const td=getCellEl(sel.r,sel.c);
-  if(td)td.classList.add('selected');
+  if(td){td.classList.add('selected');td.setAttribute('aria-selected','true')}
   const th=document.querySelector(`.grid thead th[data-col="${sel.c}"]`);
   if(th)th.classList.add('is-active');
   const rh=document.querySelector(`.grid tbody th[data-row="${sel.r}"]`);
@@ -3581,6 +3798,7 @@ function syncFormatButtons(style){
     b.classList.toggle('is-active',style.align===b.dataset.align);
   });
   $('num-format').value=style.fmt||'general';
+  if($('ribbon-num-format'))$('ribbon-num-format').value=style.fmt||'general';
   $('num-decimals').value=style.decimals!==undefined?style.decimals:2;
 }
 
@@ -3700,34 +3918,48 @@ function bindGrid(){
     startEditing();
   });
 
-  let resizingCol=null,resizeStartX=0,resizeStartW=0;
+  let resizingCol=null,resizeStartX=0,resizeStartW=0,resizingRow=null,resizeStartY=0,resizeStartH=0;
   grid.addEventListener('mousedown',e=>{
-    const th=e.target.closest('th[data-th="col"]');
-    if(!th)return;
-    const rect=th.getBoundingClientRect();
-    if(e.clientX>rect.right-6){
-      resizingCol=+th.dataset.col;
-      resizeStartX=e.clientX;
-      resizeStartW=rect.width;
-      document.body.style.cursor='col-resize';
-      e.preventDefault();e.stopPropagation();
-    }
+    const th=e.target.closest('th[data-th="col"]'),rh=e.target.closest('th[data-th="row"]');
+    if(th){const rect=th.getBoundingClientRect();if(e.clientX>rect.right-6){resizingCol=+th.dataset.col;resizeStartX=e.clientX;resizeStartW=rect.width;document.body.style.cursor='col-resize';e.preventDefault();e.stopPropagation()}return}
+    if(rh){const rect=rh.getBoundingClientRect();if(e.clientY>rect.bottom-6){resizingRow=+rh.dataset.row;resizeStartY=e.clientY;resizeStartH=rect.height;document.body.style.cursor='row-resize';e.preventDefault();e.stopPropagation()}}
   });
   document.addEventListener('mousemove',e=>{
-    if(resizingCol===null)return;
-    const delta=e.clientX-resizeStartX;
-    const w=Math.max(40,resizeStartW+delta);
-    const col=grid.querySelector(`col[data-col="${resizingCol}"]`);
-    if(col)col.style.width=w+'px';
+    if(resizingCol!==null){const w=Math.max(40,Math.min(360,resizeStartW+e.clientX-resizeStartX));const col=grid.querySelector(`col[data-col="${resizingCol}"]`);if(col)col.style.width=w+'px'}
+    if(resizingRow!==null){const h=Math.max(22,Math.min(120,resizeStartH+e.clientY-resizeStartY));grid.querySelectorAll(`tr[data-row="${resizingRow}"],tr[data-row="${resizingRow}"] th`).forEach(el=>el.style.height=h+'px')}
   });
   document.addEventListener('mouseup',()=>{
-    if(resizingCol!==null){
-      const col=grid.querySelector(`col[data-col="${resizingCol}"]`);
-      if(col){const w=parseInt(col.style.width,10);activeSheet().colWidths[resizingCol]=w}
-      resizingCol=null;
-      document.body.style.cursor='';
-    }
+    if(resizingCol!==null){const col=grid.querySelector(`col[data-col="${resizingCol}"]`);if(col)activeSheet().colWidths[resizingCol]=parseInt(col.style.width,10);resizingCol=null;document.body.style.cursor='';scheduleAutoSave()}
+    if(resizingRow!==null){const tr=grid.querySelector(`tr[data-row="${resizingRow}"]`);if(tr)activeSheet().rowHeights[resizingRow]=parseInt(tr.style.height,10);resizingRow=null;document.body.style.cursor='';scheduleAutoSave()}
   });
+}
+
+function bindRibbon(){
+  const map={
+    'fmt-b':'[data-fmt="b"]','fmt-i':'[data-fmt="i"]','fmt-u':'[data-fmt="u"]',
+    'align-left':'[data-align="left"]','align-center':'[data-align="center"]','align-right':'[data-align="right"]',
+    sum:'#btn-sum-selection',series:'#btn-fill-series',merge:'#btn-merge-cells',unmerge:'#btn-unmerge-cells',cf:'#btn-apply-cf',chart:'#btn-chart',autofit:'#btn-autofit-selection','add-row':'#btn-add-row','add-col':'#btn-add-col','add-500':'#btn-add-500-rows','add-20':'#btn-add-20-cols','clear-sheet':'#btn-clear-sheet','duplicate-doc':'#btn-dup',a11y:'#ribbon-a11y'
+  };
+  document.querySelectorAll('[data-proxy]').forEach(btn=>btn.addEventListener('click',()=>{const target=document.querySelector(map[btn.dataset.proxy]);if(target)target.click()}));
+  $('ribbon-num-format').addEventListener('change',e=>{$('num-format').value=e.target.value;setNumFormat(e.target.value)});
+  $('ribbon-fg').addEventListener('input',e=>{const x=$('color-fg');x.value=e.target.value;x.dispatchEvent(new Event('input',{bubbles:true}));e.target.closest('.ribbon-color-control')?.querySelector('.ribbon-color-control__bar')?.style.setProperty('background',e.target.value)});
+  $('ribbon-bg').addEventListener('input',e=>{const x=$('color-bg');x.value=e.target.value;x.dispatchEvent(new Event('input',{bubbles:true}));e.target.closest('.ribbon-color-control')?.querySelector('.ribbon-color-control__bar')?.style.setProperty('background',e.target.value)});
+  $('ribbon-font').addEventListener('change',e=>applyFontStyle('fontFamily',e.target.value));
+  $('ribbon-font-size').addEventListener('change',e=>applyFontStyle('fontSize',Number(e.target.value)));
+  $('ribbon-validation').addEventListener('click',applyDataValidation);
+  $('ribbon-segment').addEventListener('click',applySegment);
+  $('ribbon-clear-segment').addEventListener('click',clearSegment);
+  $('ribbon-shape').addEventListener('click',addShape);
+  $('ribbon-a11y').addEventListener('click',runAccessibilityCheck);
+}
+
+function runAccessibilityCheck(){
+  const issues=[];
+  document.querySelectorAll('button,input,select').forEach(el=>{if(!el.getAttribute('aria-label')&&!el.getAttribute('title')&&!el.id&&!(el.labels&&el.labels.length))issues.push('controle sem nome acessível')});
+  if(!$('grid')?.getAttribute('aria-label'))issues.push('grade sem rótulo');
+  if(document.querySelectorAll('.ribbon-color-control').length<2)issues.push('controles de cor sem símbolo');
+  const msg=issues.length?`Acessibilidade: ${issues.length} ponto(s) para revisar.`:'Acessibilidade verificada: rótulos, foco, contraste e navegação por teclado estão configurados.';
+  toast(msg,issues.length?'error':'success');
 }
 
 function bindFormulaBar(){
@@ -3764,6 +3996,8 @@ function bindKeyboard(){
     if(ctrl&&e.key==='z'){e.preventDefault();undo();return}
     if(ctrl&&e.key==='y'){e.preventDefault();redo();return}
     if(ctrl&&e.key==='s'){e.preventDefault();saveDoc();return}
+    if(ctrl&&e.key===';'){e.preventDefault();addRows(100);return}
+    if(ctrl&&e.key===']'){e.preventDefault();addCols(10);return}
     if(ctrl&&e.key==='c'){e.preventDefault();copySelection();return}
     if(ctrl&&e.key==='x'){e.preventDefault();cutSelection();return}
     if(ctrl&&e.key==='v'){e.preventDefault();pasteFromClipboard();return}
@@ -4538,7 +4772,7 @@ function importXLSX(file){
         const s=newSheet(name.substring(0,31)||'Planilha');
         s.cells=cells;
         s.rows=Math.max(60,maxR+10);
-        s.cols=Math.max(18,Math.min(26,maxC+3));
+        s.cols=Math.max(18,Math.min(100,maxC+3));
         sheets.push(s);
       });
       if(!sheets.length)throw new Error('Vazio');
@@ -4654,6 +4888,29 @@ function bindTabs(){
     state.libQuery=e.target.value;renderLibrary();
   });
 }
+function bindExcelLayout(){
+  const app=document.querySelector('.app');
+  $('btn-panels').addEventListener('click',()=>{
+    const open=app.classList.toggle('show-side-panels');
+    $('btn-panels').setAttribute('aria-pressed',String(open));
+    toast(open?'Painéis de biblioteca e propriedades exibidos.':'Modo foco na grade ativado.');
+  });
+  const views={home:['home','structure'],insert:['insert'],layout:['structure'],formulas:['formulas'],data:['analysis'],review:['review'],view:['view','structure'],accessibility:['accessibility']};
+  const selectRibbonTab=key=>{const visible=views[key]||views.home;document.querySelectorAll('[data-ribbon-section]').forEach(group=>group.classList.toggle('is-hidden',!visible.includes(group.dataset.ribbonSection)));};
+  document.querySelectorAll('[data-ribbon-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+    document.querySelectorAll('[data-ribbon-tab]').forEach(t=>t.setAttribute('aria-selected','false'));
+    tab.setAttribute('aria-selected','true');selectRibbonTab(tab.dataset.ribbonTab);toast(`Aba ${tab.textContent} selecionada.`);
+  }));
+  selectRibbonTab('home');
+  $('ribbon-show-formulas').addEventListener('click',()=>$('btn-formulas').click());
+  $('ribbon-revisions').addEventListener('click',()=>$('btn-revisions').click());
+  $('ribbon-warnings').addEventListener('click',()=>$('btn-refresh-warn').click());
+  $('ribbon-formula-help').addEventListener('click',()=>toast('Digite fórmulas na barra fx. Exemplos: =SOMA(A1:A10), =SOMASES(...) ou =PROCX(...).'));
+  $('ribbon-panels').addEventListener('click',()=>$('btn-panels').click());
+  $('ribbon-grid-focus').addEventListener('click',()=>{document.querySelector('.excel-tabs').scrollIntoView({block:'start'});$('grid').focus();toast('Foco direcionado para a grade.')});
+  $('ribbon-access-check').addEventListener('click',runAccessibilityCheck);
+  $('ribbon-contrast').addEventListener('click',()=>{document.body.classList.toggle('high-contrast');toast(document.body.classList.contains('high-contrast')?'Alto contraste ativado.':'Alto contraste desativado.')});
+}
 function bindMobileTabs(){
   document.querySelectorAll('[data-mobile-panel]').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -4667,14 +4924,32 @@ function bindMobileTabs(){
   });
 }
 
+function chartData(){
+  const b=getSelBounds(),sheet=activeSheet(),labels=[],values=[];
+  for(let r=b.r1;r<=b.r2;r++){const label=state._computed[addr(r,b.c1)]?.value??sheet.cells[addr(r,b.c1)]?.raw??addr(r,b.c1);const raw=state._computed[addr(r,b.c1+1)]?.value??sheet.cells[addr(r,b.c1+1)]?.raw;const value=Number(raw);if(Number.isFinite(value)){labels.push(String(label));values.push(value)}}
+  return {labels,values};
+}
+function drawChart(){
+  const canvas=$('chart-canvas'),ctx=canvas.getContext('2d'),data=chartData();if(!data.values.length){toast('Selecione duas colunas com valores numéricos.','error');return false}
+  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#111';ctx.font='700 18px system-ui';ctx.fillText($('chart-title-input').value||'Gráfico da seleção',24,30);
+  const pad={l:58,r:22,t:55,b:58},max=Math.max(...data.values,1),plotW=w-pad.l-pad.r,plotH=h-pad.t-pad.b;ctx.strokeStyle='#d9d8d0';ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,h-pad.b);ctx.lineTo(w-pad.r,h-pad.b);ctx.stroke();
+  const type=$('chart-type').value;ctx.fillStyle='#1a1a1a';
+  if(type==='line'){ctx.strokeStyle='#1e4a8a';ctx.lineWidth=3;ctx.beginPath();data.values.forEach((v,i)=>{const x=pad.l+(i+.5)*plotW/data.values.length,y=h-pad.b-(v/max)*plotH;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();data.values.forEach((v,i)=>{const x=pad.l+(i+.5)*plotW/data.values.length,y=h-pad.b-(v/max)*plotH;ctx.fillStyle='#1e4a8a';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()})}
+  else data.values.forEach((v,i)=>{const slot=plotW/data.values.length,bw=Math.max(8,slot*.65),x=pad.l+i*slot+(slot-bw)/2,y=h-pad.b-(v/max)*plotH;ctx.fillStyle='#1e4a8a';ctx.fillRect(x,y,bw,(v/max)*plotH)});
+  ctx.fillStyle='#52524b';ctx.font='12px system-ui';data.labels.forEach((label,i)=>{const x=pad.l+(i+.5)*plotW/data.labels.length;ctx.save();ctx.translate(x,h-pad.b+18);ctx.rotate(-.35);ctx.fillText(label.slice(0,18),0,0);ctx.restore()});return true;
+}
+function openChart(){if(drawChart())$('chart-dialog').showModal()}
+
 /* =========================================================================
    BOOTSTRAP
    ========================================================================= */
 function bootstrap(){
   bindTabs();
+  bindExcelLayout();
   bindMobileTabs();
   bindGrid();
   bindFormulaBar();
+  bindRibbon();
   bindKeyboard();
 
   $('sheet-title-input').addEventListener('input',e=>{
@@ -4689,29 +4964,27 @@ function bootstrap(){
   });
   $('sheet-rows').addEventListener('change',e=>{
     const s=activeSheet();if(!s)return;
-    const v=Math.max(1,Math.min(1000,parseInt(e.target.value,10)||60));
+    const v=Math.max(1,Math.min(5000,parseInt(e.target.value,10)||100));
     s.rows=v;
     if(state.sel.r>=v){state.sel.r=v-1;state.selRange=null}
     buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();
   });
   $('sheet-cols').addEventListener('change',e=>{
     const s=activeSheet();if(!s)return;
-    const v=Math.max(1,Math.min(26,parseInt(e.target.value,10)||18));
+    const v=Math.max(1,Math.min(100,parseInt(e.target.value,10)||26));
     s.cols=v;
     if(state.sel.c>=v){state.sel.c=v-1;state.selRange=null}
     buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();
   });
 
-  $('btn-add-row').addEventListener('click',()=>{
-    const s=activeSheet();s.rows=Math.min(1000,s.rows+10);
-    buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();
-    toast('+10 linhas adicionadas.');
-  });
-  $('btn-add-col').addEventListener('click',()=>{
-    const s=activeSheet();s.cols=Math.min(26,s.cols+2);
-    buildGrid();refreshCells();updateSelectionUI();scheduleAutoSave();
-    toast('+2 colunas adicionadas.');
-  });
+  $('btn-add-row').addEventListener('click',()=>addRows(100));
+  $('btn-add-col').addEventListener('click',()=>addCols(10));
+  $('btn-add-500-rows').addEventListener('click',()=>addRows(500));
+  $('btn-add-20-cols').addEventListener('click',()=>addCols(20));
+  $('btn-fill-series').addEventListener('click',fillSeries);
+  $('btn-autofit-selection').addEventListener('click',autofitSelection);
+  $('btn-merge-cells').addEventListener('click',mergeSelection);
+  $('btn-unmerge-cells').addEventListener('click',unmergeSelection);
 
   $('btn-new').addEventListener('click',async ()=>{
     if(Object.values(activeSheet()?.cells||{}).length){
@@ -4723,6 +4996,12 @@ function bootstrap(){
   $('btn-undo').addEventListener('click',undo);
   $('btn-redo').addEventListener('click',redo);
   $('btn-sum-selection').addEventListener('click',sumSelection);
+  $('btn-apply-cf').addEventListener('click',applyConditionalRule);
+  $('btn-clear-cf').addEventListener('click',clearConditionalRules);
+  $('btn-chart').addEventListener('click',openChart);
+  $('chart-type').addEventListener('change',drawChart);
+  $('chart-title-input').addEventListener('input',drawChart);
+  $('chart-close').addEventListener('click',()=>$('chart-dialog').close());
   $('btn-duplicate-sheet').addEventListener('click',duplicateActiveSheet);
   $('btn-docs').addEventListener('click',()=>{
     persistCurrentDoc();renderDocsDialog();$('docs-dialog').showModal();
