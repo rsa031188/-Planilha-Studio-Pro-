@@ -6,7 +6,7 @@ Editor de planilhas executado diretamente no navegador. O aplicativo funciona co
 
 Não é necessário instalar Python, Flask ou banco de dados.
 
-1. Baixe o arquivo `PlanilhaStudioProX-aprimorada.html`.
+1. Baixe o arquivo `index.html`.
 2. Abra o arquivo com um navegador moderno.
 3. Comece a editar a partir da célula `A1` ou carregue um modelo na biblioteca lateral.
 
